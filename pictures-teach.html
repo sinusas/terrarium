@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teach pictures · Terrarium</title>
+    <script type="module" crossorigin src="./assets/picturesTeach-SEEfnmCM.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/store-B8FvDpAY.js">
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/mindar-image.prod-sci5tlky.js">
+    <link rel="stylesheet" crossorigin href="./assets/store-Dq-abvmc.css">
+    <link rel="stylesheet" crossorigin href="./assets/picturesTeach-DS4E3cZM.css">
+    <link rel="stylesheet" crossorigin href="./assets/style-Cy0Txhle.css">
+  </head>
+  <body>
+    <main class="capture">
+      <section class="view">
+        <div id="frame" class="frame">
+          <video id="video" muted playsinline autoplay></video>
+          <canvas id="still" hidden></canvas>
+          <div id="guide" class="guide"></div>
+          <div id="handles" hidden></div>
+        </div>
+        <div class="row">
+          <button id="camera-button" class="primary">Start camera</button>
+          <button id="take-button" class="primary" hidden>Take picture (space)</button>
+          <button id="use-button" class="primary" hidden>Use this picture</button>
+          <button id="retake-button" hidden>Retake</button>
+          <label class="file">Or a photo… <input id="photo" type="file" accept="image/*"></label>
+          <button id="flip-button" hidden>Flip camera</button>
+        </div>
+      </section>
+      <aside class="panel">
+        <h1>Teach pictures</h1>
+        <p class="lead">Each picture you teach gets its own scene. Point a camera at the pictures (on a
+          table, on a wall, the pages of a book) and each one shows its scene.</p>
+        <p id="say" class="say">Hold a picture square to the camera, filling the dashed box, and take it. Or use a photo of it.</p>
+        <p id="adjust-say" class="say" hidden>Drag the four corners onto the picture’s corners, then <b>Use this picture</b>.</p>
+        <ol id="pictures" class="pictures"></ol>
+        <button id="build-button" class="primary" disabled>Build</button>
+        <p id="status" class="status"></p>
+        <p id="done" hidden><a href="pictures.html">Open the viewer</a> ·
+          <button id="save-set" type="button" class="link">Save the set as a file</button></p>
+        <p class="small"><label class="file">Open a set file… <input id="open-set" type="file" accept=".json,application/json"></label></p>
+      </aside>
+    </main>
+    <a class="about-link" href="about.html">About · Source</a>
+  </body>
+</html>

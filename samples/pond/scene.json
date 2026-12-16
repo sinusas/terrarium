@@ -1,0 +1,41 @@
+{
+  "terrarium": 1,
+  "title": "Pond diorama (sample)",
+  "anchor": { "kind": "picture", "picture": "", "width": 0.2 },
+  "variables": { "croaks": 0 },
+  "items": [
+    { "id": "pond", "name": "Pond diorama", "kind": "layers", "asset": "pond.psd",
+      "width": 0.18, "gap": 0.004, "offsets": { "Fish": 0.006, "Frog": 0.016, "Reeds": 0.03 } },
+    { "id": "brook", "name": "Brook", "kind": "sound", "asset": "brook.wav",
+      "on": "pond", "at": [-0.02, 0.005, 0], "loop": true, "autoplay": true, "volume": 0.6,
+      "loudWithin": 0.08, "silentBeyond": 0.7, "focus": 0.5 },
+    { "id": "croak", "name": "Frog's croak", "kind": "sound", "asset": "croak.wav",
+      "on": "pond", "at": [0.0405, 0.016, 0.008], "loudWithin": 0.1, "silentBeyond": 1 },
+    { "id": "tired", "name": "Tired frog", "kind": "text", "text": "The frog needs a nap",
+      "at": [0.04, 0.05, 0.01], "width": 0.06, "face": "camera", "hidden": true }
+  ],
+  "behaviors": [
+    { "when": { "tap": "pond" },
+      "do": [
+        { "show": "pond", "part": "Fish", "fade": 0.4 },
+        { "move": "pond", "part": "Fish", "by": [-0.03, 0, 0.01], "seconds": 2 },
+        { "hide": "pond", "part": "Fish", "fade": 0.4 },
+        { "move": "pond", "part": "Fish", "by": [0.03, 0, -0.01], "seconds": 0 } ] },
+    { "when": { "look": "croak", "within": 12 },
+      "do": [
+        { "if": { "not": { "near": "croak", "within": 0.25 } }, "then": [], "else": [
+        { "if": { "var": "croaks", "below": 3 },
+          "then": [
+            { "together": [
+              { "play": "croak" },
+              { "bounce": "pond", "part": "Frog", "height": 0.01, "times": 3, "seconds": 0.7 } ] },
+            { "change": "croaks", "by": 1 } ],
+          "else": [
+            { "show": "tired", "fade": 0.5 },
+            { "wait": 3 },
+            { "hide": "tired", "fade": 0.5 },
+            { "set": "croaks", "to": 0 } ] } ] } ] },
+    { "when": { "near": "brook", "within": 0.15 }, "do": [ { "volume": "brook", "to": 1, "seconds": 1 } ] },
+    { "when": { "far": "brook", "beyond": 0.3 }, "do": [ { "volume": "brook", "to": 0.6, "seconds": 1 } ] }
+  ]
+}

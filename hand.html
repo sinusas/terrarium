@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>In your hands · Terrarium</title>
+    <script type="module" crossorigin src="./assets/hand-C4BeiZne.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/meshopt_decoder.module-C9itIjSv.js">
+    <link rel="modulepreload" crossorigin href="./assets/load-Bkw-ML_A.js">
+    <link rel="modulepreload" crossorigin href="./assets/fit-Qj2-7JjX.js">
+    <link rel="modulepreload" crossorigin href="./assets/camera-choice-4xsJGaSr.js">
+    <link rel="modulepreload" crossorigin href="./assets/vision_wasm_internal-3i8b6FqN.js">
+    <link rel="modulepreload" crossorigin href="./assets/backdrop-C_1hQ41H.js">
+    <link rel="stylesheet" crossorigin href="./assets/camera-choice-pzEkqnnS.css">
+    <link rel="stylesheet" crossorigin href="./assets/hand-DkpK-sy4.css">
+    <link rel="stylesheet" crossorigin href="./assets/style-Cy0Txhle.css">
+  </head>
+  <body class="hand-page">
+    <!-- ?model=<.glb url>&box=<object name>&turn=<0-3>&camera=back&fov=<degrees>&spin=<number> -->
+    <div id="stage" class="stage"></div>
+
+    <div id="start" class="start">
+      <h1>In your hands</h1>
+      <p id="start-text">Pinch your thumb and pointer finger on the scene to pick it up.<br>
+        Turn your hand to turn it. Pinch with both hands to make it bigger or smaller.</p>
+      <button id="start-button" class="big-inline">Start camera</button>
+    </div>
+
+    <p id="hint" class="hint" hidden>Hold your hand up where the camera can see it</p>
+
+    <div id="tools" class="tools" hidden>
+      <button id="reset" data-dwell>Reset</button>
+    </div>
+
+    <a class="about-link" href="about.html">About · Source</a>
+  </body>
+</html>

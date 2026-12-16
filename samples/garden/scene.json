@@ -1,0 +1,52 @@
+{
+  "terrarium": 1,
+  "title": "Garden house (sample)",
+  "anchor": { "kind": "picture", "picture": "", "width": 0.2 },
+  "variables": { "visits": 0, "open": false, "letters": 0 },
+  "items": [
+    { "id": "house", "name": "House", "kind": "model", "asset": "house.glb",
+      "at": [0, 0, -0.01], "width": 0.1, "autoplay": false },
+    { "id": "sign", "name": "Welcome sign", "kind": "card", "asset": "sign.png",
+      "at": [0.07, 0, 0.04], "turn": [0, -20, 0], "width": 0.05, "hidden": true },
+    { "id": "sun", "name": "Sun video", "kind": "card", "asset": "sun.mp4",
+      "at": [-0.075, 0, -0.04], "turn": [0, 25, 0], "width": 0.05 },
+    { "id": "hint", "name": "Hint", "kind": "text", "text": "Tap the house",
+      "at": [0, 0.12, 0], "width": 0.06, "face": "camera" },
+    { "id": "mailbox", "name": "Mailbox (Rive)", "kind": "card", "asset": "mailbox.riv",
+      "at": [-0.07, 0, 0.05], "turn": [0, 25, 0], "width": 0.045 },
+    { "id": "chime", "name": "Chime", "kind": "sound", "asset": "chime.wav" },
+    { "id": "birds", "name": "Birds on the roof", "kind": "sound", "asset": "birds.wav",
+      "on": "house", "at": [0, 0.1, 0], "loop": true, "autoplay": true, "volume": 0.7,
+      "focus": 0.4 }
+  ],
+  "behaviors": [
+    { "when": { "tap": "house" },
+      "do": [
+        { "if": { "var": "open", "is": false },
+          "then": [
+            { "together": [
+              { "play": "house", "clip": "door_open", "wait": true },
+              { "play": "chime" },
+              { "hide": "hint", "fade": 0.3 } ] },
+            { "show": "sign", "fade": 0.5 },
+            { "bounce": "sign", "height": 0.01, "times": 2 },
+            { "set": "open", "to": true },
+            { "change": "visits", "by": 1 } ],
+          "else": [
+            { "hide": "sign", "fade": 0.3 },
+            { "play": "house", "clip": "door_close", "wait": true },
+            { "set": "open", "to": false } ] } ] },
+    { "when": { "tap": "house" }, "do": [ { "rive": "mailbox", "input": "wave" } ] },
+    { "when": { "near": "house", "within": 0.3 }, "do": [ { "rive": "mailbox", "input": "lit", "value": true } ] },
+    { "when": { "far": "house", "beyond": 0.45 }, "do": [ { "rive": "mailbox", "input": "lit", "value": false } ] },
+    { "when": { "rive": "mailbox", "event": "open" },
+      "do": [
+        { "play": "chime" },
+        { "change": "letters", "by": 1 },
+        { "wait": 2 },
+        { "rive": "mailbox", "input": "doorOpen", "value": false } ] },
+    { "when": { "tap": "sign" }, "do": [ { "spin": "sign", "turns": 1, "seconds": 1 } ] },
+    { "when": { "near": "house", "within": 0.25 }, "do": [ { "play": "sun" } ] },
+    { "when": { "every": 6 }, "do": [ { "bounce": "house", "height": 0.008, "times": 1, "seconds": 0.4 } ] }
+  ]
+}

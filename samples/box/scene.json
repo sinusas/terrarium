@@ -1,0 +1,20 @@
+{
+  "terrarium": 1,
+  "title": "Mystery box (sample)",
+  "anchor": { "kind": "box" },
+  "items": [
+    { "id": "house", "name": "House", "kind": "model", "asset": "../garden/house.glb",
+      "at": [0, 0, -0.02], "width": 0.2, "autoplay": false },
+    { "id": "door", "name": "Door (Rive mailbox)", "kind": "card", "asset": "../garden/mailbox.riv", "door": true },
+    { "id": "chime", "name": "Chime", "kind": "sound", "asset": "../garden/chime.wav" },
+    { "id": "birds", "name": "Birds on the roof", "kind": "sound", "asset": "../garden/birds.wav",
+      "on": "house", "at": [0, 0.2, 0], "loop": true, "autoplay": true, "volume": 0.6,
+      "loudWithin": 0.3, "silentBeyond": 2 }
+  ],
+  "behaviors": [
+    { "when": { "message": "opened" },
+      "do": [ { "play": "chime" }, { "play": "house", "clip": "door_open" } ] },
+    { "when": { "message": "closed" }, "do": [ { "play": "house", "clip": "door_close" } ] },
+    { "when": { "tap": "house" }, "do": [ { "send": "close" } ] }
+  ]
+}

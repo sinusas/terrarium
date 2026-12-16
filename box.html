@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mystery box · Terrarium</title>
+    <script type="module" crossorigin src="./assets/box-CDSdLSF9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/meshopt_decoder.module-C9itIjSv.js">
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/load-Bkw-ML_A.js">
+    <link rel="modulepreload" crossorigin href="./assets/stage-BwJrMoHt.js">
+    <link rel="modulepreload" crossorigin href="./assets/mindar-image.prod-sci5tlky.js">
+    <link rel="modulepreload" crossorigin href="./assets/camera-choice-4xsJGaSr.js">
+    <link rel="modulepreload" crossorigin href="./assets/image-tracker-KfnghYwS.js">
+    <link rel="modulepreload" crossorigin href="./assets/fit-Qj2-7JjX.js">
+    <link rel="stylesheet" crossorigin href="./assets/camera-choice-pzEkqnnS.css">
+    <link rel="stylesheet" crossorigin href="./assets/image-tracker-DSNJ7Ytz.css">
+    <link rel="stylesheet" crossorigin href="./assets/style-Cy0Txhle.css">
+  </head>
+  <body class="box-page">
+    <!-- ?model=<.glb url>&box=<object name>&turn=<0-3>
+         &front=<.riv, .mp4, .gif or image for the box's front>&sm=<Rive state machine>
+         &start=front|open&anim=loop|open&calibrate=1 -->
+    <div id="stage" class="stage"></div>
+
+    <div id="start" class="start">
+      <h1>Mystery box</h1>
+      <p id="start-text">Point your camera at the front of the mystery box.</p>
+      <button id="start-button" class="big-inline">Start camera</button>
+    </div>
+
+    <p id="hint" class="hint" hidden>Point at the picture on the box’s front</p>
+
+    <button id="door-button" class="door-button" hidden>Open</button>
+    <button id="calibrate-toggle" class="corner" hidden>Adjust</button>
+    <aside id="calibrate" class="calibrate" hidden>
+      <h2>Calibration</h2>
+      <p class="status">Line the green outline up with the real box. Saved on this device.</p>
+      <div id="sliders"></div>
+      <div class="row">
+        <button id="copy">Copy settings</button>
+        <button id="reset">Reset</button>
+      </div>
+      <textarea id="settings-out" rows="6" readonly hidden></textarea>
+    </aside>
+
+    <a class="about-link" href="about.html">About · Source</a>
+  </body>
+</html>

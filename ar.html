@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abilitree Terrarium</title>
+    <script type="module" crossorigin src="./assets/ar-BrzE8x__.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-C0Or6WWv.js">
+    <link rel="modulepreload" crossorigin href="./assets/meshopt_decoder.module-C9itIjSv.js">
+    <link rel="stylesheet" crossorigin href="./assets/dist-DCqoJ4Qv.css">
+    <link rel="stylesheet" crossorigin href="./assets/style-Cy0Txhle.css">
+  </head>
+  <body class="ar-page">
+    <!-- ?model=<prepared .glb url>&title=<optional heading> -->
+    <model-viewer id="viewer" camera-controls touch-action="pan-y" ar
+                  ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+                  shadow-intensity="1" exposure="1" autoplay interaction-prompt="none">
+      <button slot="ar-button" id="ar-button" class="big">View on a table</button>
+      <div slot="progress-bar"></div>
+    </model-viewer>
+
+    <header class="ar-header">
+      <h1 id="title">Terrarium</h1>
+      <p id="message" class="status"></p>
+    </header>
+
+    <aside id="qr-box" class="qr-box" hidden>
+      <p>Scan with a phone or iPad to see it in your space.</p>
+      <div id="qr"></div>
+    </aside>
+
+    <a class="about-link" href="about.html">About · Source</a>
+  </body>
+</html>

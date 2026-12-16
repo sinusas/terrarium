@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scene preview · Terrarium</title>
+    <script type="module" crossorigin src="./assets/preview-YkooEJvw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/meshopt_decoder.module-C9itIjSv.js">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-PwuF4HOH.js">
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/load-Bkw-ML_A.js">
+    <link rel="modulepreload" crossorigin href="./assets/stage-BwJrMoHt.js">
+    <link rel="stylesheet" crossorigin href="./assets/preview-CkOHIH74.css">
+    <link rel="stylesheet" crossorigin href="./assets/style-Cy0Txhle.css">
+  </head>
+  <body>
+    <!-- ?scene=<address of a scene.json> (default: the garden sample) -->
+    <main class="layout">
+      <div id="view" class="view">
+        <div id="start" class="preview-start">
+          <button id="start-button" type="button">Start the scene</button>
+          <p>Drag to look around, scroll to come closer, click things to tap them.</p>
+        </div>
+      </div>
+      <aside class="panel">
+        <h1 id="title">Scene preview</h1>
+        <p class="lead">A scene on the desk, the way it stands on its picture.</p>
+        <div class="row">
+          <button id="restart" type="button">Start over</button>
+          <button id="found" type="button" title="As if the picture went out of view and came back">Lose and find</button>
+        </div>
+        <h2>Samples</h2>
+        <p class="status"><a href="?scene=samples/garden/scene.json">Garden house</a> · <a href="?scene=samples/pond/scene.json">Pond diorama</a></p>
+        <h2>Variables</h2>
+        <pre id="vars" class="status"></pre>
+        <h2>Last tap</h2>
+        <p id="tapped" class="status">Nothing yet</p>
+        <h2>Problems</h2>
+        <ul id="problems" class="problems"></ul>
+      </aside>
+    </main>
+    <a class="about-link" href="about.html">About · Source</a>
+  </body>
+</html>

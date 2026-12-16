@@ -1,0 +1,14 @@
+{
+  "terrariumSet": 1,
+  "title": "Sample set: the garden house on the placeholder picture, printed 15 cm wide",
+  "mind": "../targets/placeholder.mind",
+  "pictures": [
+    {
+      "name": "Sample picture",
+      "image": "../targets/placeholder.png",
+      "aspect": 1,
+      "scene": "garden/scene.json",
+      "width": 0.15
+    }
+  ]
+}

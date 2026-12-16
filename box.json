@@ -1,0 +1,9 @@
+{
+  "_note": "Mystery box calibration, in meters and degrees. PLACEHOLDER numbers until the real box is measured. Make new numbers with box.html?calibrate=1, then 'Copy settings' and paste them here.",
+  "target": { "file": "targets/placeholder.mind", "width": 0.15, "aspect": 1, "x": 0, "y": 0.15 },
+  "box": { "width": 0.3, "height": 0.3, "depth": 0.3, "wall": 0.012 },
+  "fit": "inside",
+  "nudge": { "x": 0, "y": 0, "z": 0, "rotX": 0, "rotY": 0, "rotZ": 0 },
+  "tracking": { "filterMinCF": 0.001, "filterBeta": 1000, "missTolerance": 5 },
+  "show": { "occluder": true, "liner": true, "outline": false }
+}
